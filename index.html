@@ -15,29 +15,29 @@
     <style>
         /* Design Tokens - Balanced Mid-Tone Slate Palette */
         :root {
-            /* Backgrounds: Rich Mid-Tone Neutral Canvas */
-            --bg-main: #e2e8f0;            /* Smooth mid-slate base */
-            --bg-surface: #f8fafc;         /* Elevated soft-slate card background */
-            --bg-surface-hover: #ffffff;   /* Crisp white hover highlight */
-            --header-glass: rgba(226, 232, 240, 0.85); /* Glassmorphic matching header */
+            /* Backgrounds */
+            --bg-main: #e2e8f0;            
+            --bg-surface: #f8fafc;          
+            --bg-surface-hover: #ffffff;    
+            --header-glass: rgba(226, 232, 240, 0.95);
             
             /* Accent Colors: Crisp Emerald */
-            --primary: #047857;            /* Slightly deeper emerald for high contrast on mid-tones */
-            --primary-hover: #065f46;      /* Darker Emerald hover */
-            --primary-light: #d1fae5;      /* Tinted Background */
-            --primary-border: #6ee7b7;     /* Highlight Border */
+            --primary: #047857;            
+            --primary-hover: #065f46;      
+            --primary-light: #d1fae5;      
+            --primary-border: #6ee7b7;      
             
             /* WhatsApp Branding Color */
             --whatsapp-green: #25d366;
             --whatsapp-light: #dcf8c6;
             
-            /* Typography (Optimized for Mid-Tone contrast) */
-            --text-heading: #0f172a;       /* Deep slate/black headings */
-            --text-body: #1e293b;          /* Dark charcoal body text */
-            --text-muted: #334155;         /* Muted deep slate */
+            /* Typography */
+            --text-heading: #0f172a;        
+            --text-body: #1e293b;          
+            --text-muted: #334155;          
             
             /* Borders & Shadows */
-            --border-subtle: #cbd5e1;      /* Mid-gray defining line */
+            --border-subtle: #cbd5e1;      
             
             --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.06);
             --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
@@ -90,36 +90,51 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.1rem 1.5rem;
+            padding: 1rem 1.5rem;
+            position: relative;
         }
 
         .logo {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 800;
             color: var(--text-heading);
             letter-spacing: -0.02em;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             text-decoration: none;
+            z-index: 1001;
         }
 
         .logo-badge {
             color: var(--primary);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             background: var(--primary-light);
-            padding: 4px 10px;
+            padding: 4px 8px;
             border-radius: var(--radius-full);
             border: 1px solid var(--primary-border);
+            white-space: nowrap;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--text-heading);
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
         }
 
         .nav-links {
             display: flex;
             list-style: none;
             gap: 2rem;
+            align-items: center;
         }
 
         .nav-links a {
@@ -147,7 +162,7 @@
         .hero-grid {
             display: grid;
             grid-template-columns: 1.25fr 0.75fr;
-            gap: 4rem;
+            gap: 3rem;
             align-items: center;
             width: 100%;
         }
@@ -183,16 +198,16 @@
         }
 
         .hero-text h1 {
-            font-size: clamp(2.4rem, 5vw, 3.5rem);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
             font-weight: 800;
-            line-height: 1.1;
+            line-height: 1.15;
             letter-spacing: -0.03em;
             color: var(--text-heading);
             margin-bottom: 0.6rem;
         }
 
         .hero-text h2 {
-            font-size: clamp(1.3rem, 3vw, 1.75rem);
+            font-size: clamp(1.2rem, 3vw, 1.75rem);
             color: var(--primary);
             font-weight: 700;
             letter-spacing: -0.02em;
@@ -213,8 +228,10 @@
         }
 
         .hero-image-container img {
-            width: 280px;
-            height: 280px;
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            aspect-ratio: 1 / 1;
             object-fit: cover;
             border-radius: var(--radius-lg);
             border: 6px solid var(--bg-surface);
@@ -273,22 +290,9 @@
             box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
         }
 
-        .btn-outline {
-            border: 1px solid var(--border-subtle);
-            color: var(--text-heading);
-            background-color: var(--bg-surface);
-            box-shadow: var(--shadow-xs);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--bg-surface-hover);
-            border-color: var(--primary-border);
-            transform: translateY(-2px);
-        }
-
         /* Content Sections */
         section {
-            padding: 5rem 1.5rem;
+            padding: 4rem 1.5rem;
             max-width: 1140px;
             margin: 0 auto;
         }
@@ -456,16 +460,67 @@
             background-color: var(--bg-surface);
         }
 
-        /* Mobile Adjustments */
-        @media (max-width: 850px) {
+        /* Tablet & Mobile Layout Adjustments */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-surface);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                border-bottom: 1px solid var(--border-subtle);
+                box-shadow: var(--shadow-md);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-in-out, padding 0.3s ease;
+            }
+
+            .nav-links.active {
+                max-height: 300px;
+                padding: 1rem 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.8rem 1.5rem;
+                width: 100%;
+                border-left: 3px solid transparent;
+            }
+
+            .nav-links a:hover {
+                background-color: var(--primary-light);
+                border-left-color: var(--primary);
+            }
+
+            .hero {
+                padding-top: 6.5rem;
+                min-height: auto;
+            }
+
             .hero-grid {
                 grid-template-columns: 1fr;
                 text-align: center;
-                gap: 2.5rem;
+                gap: 2rem;
             }
 
             .hero-image-container {
                 order: -1;
+            }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
             }
 
             .badge-status {
@@ -478,14 +533,16 @@
                 transform: translateX(-50%);
             }
 
+            .section-header {
+                text-align: center;
+            }
+
             .btn-group {
                 justify-content: center;
             }
 
-            .nav-links {
-                display: flex;
-                gap: 1rem;
-                font-size: 0.85rem;
+            .btn {
+                width: 100%;
             }
         }
     </style>
@@ -498,11 +555,16 @@
             <a href="#" class="logo">
                 Yasir Shahzad <span class="logo-badge">Software Dev</span>
             </a>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Focus</a></li>
-                <li><a href="#education">Background</a></li>
-                <li><a href="#contact">Contact</a></li>
+            
+            <button class="mobile-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about" class="nav-item">About</a></li>
+                <li><a href="#skills" class="nav-item">Focus</a></li>
+                <li><a href="#education" class="nav-item">Background</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -625,5 +687,32 @@
         <p>&copy; 2026 Yasir Shahzad. Built with HTML & CSS.</p>
     </footer>
 
+    <!-- Mobile Navigation Script -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navItems = document.querySelectorAll('.nav-item');
+        const toggleIcon = menuToggle.querySelector('i');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                toggleIcon.classList.remove('fa-bars');
+                toggleIcon.classList.add('fa-xmark');
+            } else {
+                toggleIcon.classList.remove('fa-xmark');
+                toggleIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Auto close menu when clicking on any section link
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                toggleIcon.classList.remove('fa-xmark');
+                toggleIcon.classList.add('fa-bars');
+            });
+        });
+    </script>
 </body>
 </html>
